@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TokenScope — token counter, cost estimator, and prompt template manager for OpenAI/Anthropic-compatible LLM APIs including Xiaomi MiMo." />
+  <title>TokenScope — LLM Token & Cost Estimator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔭</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🔭</span>
+      <div>
+        <h1>TokenScope</h1>
+        <p class="tagline">Token &amp; cost estimator for OpenAI / Anthropic-compatible APIs</p>
+      </div>
+    </div>
+    <button id="themeToggle" class="ghost-btn" title="Toggle theme">🌙</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="estimator" role="tab">Estimator</button>
+    <button class="tab" data-tab="templates" role="tab">Prompt Templates</button>
+    <button class="tab" data-tab="about" role="tab">About</button>
+  </nav>
+
+  <main>
+    <!-- ESTIMATOR -->
+    <section id="estimator" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <label for="inputText">Prompt / input text</label>
+          <textarea id="inputText" rows="12" placeholder="Paste your prompt here to estimate tokens and cost..."></textarea>
+          <div class="row">
+            <div class="stat">
+              <span class="stat-num" id="charCount">0</span>
+              <span class="stat-label">chars</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="wordCount">0</span>
+              <span class="stat-label">words</span>
+            </div>
+            <div class="stat highlight">
+              <span class="stat-num" id="tokenCount">0</span>
+              <span class="stat-label">est. tokens</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect"></select>
+
+          <label for="outputTokens">Expected output tokens</label>
+          <input type="number" id="outputTokens" value="500" min="0" step="50" />
+
+          <div class="cost-box">
+            <div class="cost-line">
+              <span>Input cost</span>
+              <span id="inputCost">$0.000000</span>
+            </div>
+            <div class="cost-line">
+              <span>Output cost</span>
+              <span id="outputCost">$0.000000</span>
+            </div>
+            <div class="cost-line total">
+              <span>Total / request</span>
+              <span id="totalCost">$0.000000</span>
+            </div>
+            <div class="cost-line muted">
+              <span>Per 1,000 requests</span>
+              <span id="bulkCost">$0.00</span>
+            </div>
+          </div>
+          <p class="hint" id="modelHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMPLATES -->
+    <section id="templates" class="panel">
+      <div class="card">
+        <div class="tpl-head">
+          <h2>Prompt Templates</h2>
+          <button id="newTpl" class="primary-btn">+ New template</button>
+        </div>
+        <p class="hint">Saved locally in your browser. Use <code>{{variables}}</code> for placeholders.</p>
+        <div id="tplList" class="tpl-list"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="panel">
+      <div class="card prose">
+        <h2>About TokenScope</h2>
+        <p>TokenScope is a zero-backend utility for developers building on LLM APIs. Estimate token counts, project costs across providers, and manage reusable prompt templates — all client-side, nothing leaves your browser.</p>
+        <h3>Why</h3>
+        <p>Before firing a batch job at an API, you want to know what it'll cost. TokenScope gives a fast heuristic estimate and multiplies it across providers so you can compare <strong>OpenAI</strong>, <strong>Anthropic</strong>, and <strong>Xiaomi MiMo</strong> pricing side by side.</p>
+        <h3>Token estimation</h3>
+        <p>Uses a character/word hybrid heuristic (~4 chars per token for English, adjusted for whitespace and punctuation). This is an approximation — for exact counts use the provider's official tokenizer.</p>
+        <h3>Privacy</h3>
+        <p>No network calls, no analytics, no cookies. Templates persist via <code>localStorage</code> on your device only.</p>
+        <p class="meta">Built by an indie dev. Open source on GitHub. MIT licensed.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>TokenScope · client-side LLM tooling</span>
+    <a id="repoLink" href="#" target="_blank" rel="noopener">GitHub →</a>
+  </footer>
+
+  <script src="src/pricing.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
